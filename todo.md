@@ -5,4 +5,4 @@
 - [x] Create safe demo machine data plus searchable/filterable asset and history views with customizable units.
 - [x] Generate equipment-history and inspection-summary exports without uploading attachment file bytes.
 - [x] Add Linux/Windows launchers, configurable localhost hosting, documentation, and automated tests.
-- [ ] Validate the app, create a private GitHub repository, and push the completed project.
+- [x] Validate the app, create a private GitHub repository, and push the completed project.
