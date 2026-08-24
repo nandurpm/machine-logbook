@@ -1,0 +1,1 @@
+{"name":"machine-logbook","version":"1.0.0","private":true,"type":"module","license":"MIT","description":"Local-first equipment maintenance and inspection logbook.","bin":{"machine-logbook":"./src/cli.mjs"},"scripts":{"test":"node --test tests/*.test.mjs","check":"node --check src/*.mjs","demo":"node src/cli.mjs demo --out reports/demo"},"engines":{"node":">=22"}}
