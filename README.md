@@ -37,3 +37,9 @@ Tests cover asset/record CRUD, measurement validation, chronological sorting, re
 ## License
 
 MIT.
+
+## Live Render Demo
+
+A responsive, synthetic/demo report is available at [https://machine-logbook-a949.onrender.com](https://machine-logbook-a949.onrender.com). The hosted view is read-only and preserves the repository's documented local-first boundaries.
+
+<!-- render-live-url:https://machine-logbook-a949.onrender.com -->
