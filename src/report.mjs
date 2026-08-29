@@ -1,3 +1,10 @@
+/*
+ * ============================================================
+ * FILE: report.mjs
+ * PURPOSE: Builds Machine Maintenance Digital Logbook's self-contained report artifacts and browser-side interactions from validated data.
+ * ============================================================
+ */
+
 import { mkdir,writeFile } from "node:fs/promises";import { join,resolve } from "node:path";import { ENTRY_TYPES,STATUSES,history } from "./model.mjs";import { demoLogbook } from "./demo.mjs";
 const escape=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]));
 export function summaryCsv(logbook){const header=["asset_id","asset_name","status","entry_time","entry_type","entry_status","summary","measurements","attachment_name","attachment_mime","attachment_size"];const cell=value=>JSON.stringify(value??"");return[header.join(","),...logbook.assets.flatMap(asset=>history(asset).map(entry=>[asset.assetId,asset.name,asset.status,entry.createdAt,entry.type,entry.status,entry.summary,Object.entries(entry.measurements).map(([key,value])=>`${key}:${value}`).join(" | "),entry.attachment?.name,entry.attachment?.mime,entry.attachment?.size].map(cell).join(",")))].join("\n");}

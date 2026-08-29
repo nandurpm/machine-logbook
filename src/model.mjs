@@ -1,3 +1,10 @@
+/*
+ * ============================================================
+ * FILE: model.mjs
+ * PURPOSE: Defines Machine Maintenance Digital Logbook's domain model, validation rules, calculations, and aggregation helpers.
+ * ============================================================
+ */
+
 import { randomUUID } from "node:crypto";
 export const SCHEMA_VERSION=1;export const STATUSES=["operational","attention","out-of-service","planned"];export const ENTRY_TYPES=["inspection","maintenance","fault","note"];
 const text=value=>String(value??"").trim();const finite=(value,label,{min=-Infinity,max=Infinity}={})=>{const n=Number(value);if(!Number.isFinite(n)||n<min||n>max)throw new Error(`${label} must be between ${min} and ${max}.`);return n};

@@ -1,3 +1,10 @@
+/*
+ * ============================================================
+ * FILE: logbook.test.mjs
+ * PURPOSE: Exercises Machine Maintenance Digital Logbook's domain behavior, validation, persistence, reporting, and safety boundaries with the Node.js test runner.
+ * ============================================================
+ */
+
 import assert from "node:assert/strict";import test from "node:test";import { demoLogbook } from "../src/demo.mjs";import { addAsset,addDefinition,addEntry,createLogbook,findAssets,history,validateAttachment,validateLogbook } from "../src/model.mjs";import { reportHtml,summaryCsv } from "../src/report.mjs";
 test('supports asset and record CRUD with unique asset IDs',()=>{let logbook=createLogbook();logbook=addAsset(logbook,{assetId:'A-1',name:'Test machine',status:'operational',measurementDefinitions:[]});assert.equal(logbook.assets.length,1);assert.throws(()=>addAsset(logbook,{assetId:'A-1',name:'Duplicate',status:'operational'}),/already exists/);logbook=addDefinition(logbook,logbook.assets[0].id,{key:'temperature',label:'Temperature',unit:'°C',min:-20,max:100});logbook=addEntry(logbook,logbook.assets[0].id,{type:'inspection',status:'attention',summary:'Test record',measurements:{temperature:22}});assert.equal(logbook.assets[0].entries.length,1);assert.equal(logbook.assets[0].status,'attention')});
 test('validates configurable measurement fields and image attachment metadata',()=>{let logbook=addAsset(createLogbook(),{assetId:'B-2',name:'Test machine',status:'operational',measurementDefinitions:[{key:'pressure',label:'Pressure',unit:'bar',min:0,max:10}]});assert.throws(()=>addEntry(logbook,logbook.assets[0].id,{type:'inspection',status:'operational',summary:'Out of range',measurements:{pressure:11}}),/between/);assert.equal(validateAttachment({name:'photo.jpg',mime:'image/jpeg',size:10}).name,'photo.jpg');assert.throws(()=>validateAttachment({name:'file.pdf',mime:'application/pdf',size:10}),/image/)});
