@@ -40,7 +40,7 @@ MIT.
 
 ## Live Render Demo
 
-A responsive, synthetic/demo report is available at [https://machine-logbook-a949.onrender.com](https://machine-logbook-a949.onrender.com). The hosted view is read-only and preserves the repository's documented local-first boundaries.
+A responsive, synthetic/demo report is available at [https://machine-logbook-a949.onrender.com](https://machine-logbook-a949.onrender.com). The hosted view serves only bundled simulated training data and disables local import/edit controls. It never reads generated reports or real equipment records. The local report server serves only the three named regular export files; browser imports use the same model validation rules as the Node application. CSV text is quoted and spreadsheet-like formula strings are exported as literal text.
 
 <!-- render-live-url:https://machine-logbook-a949.onrender.com -->
 
